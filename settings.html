@@ -1,0 +1,76 @@
+<div class="ntfy-notifier-settings" id="ntfy_notifier_settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>Ntfy 通知</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <div id="ntfy_notifier_unavailable" class="ntfy-notifier-banner ntfy-notifier-banner--error" style="display: none;">
+                未检测到服务端插件 <code>ntfy-notifier</code>。请确认 <code>config.yaml</code> 中
+                <code>enableServerPlugins: true</code> 并重启 Luker。
+            </div>
+
+            <div id="ntfy_notifier_form">
+                <label class="checkbox_label" for="ntfy_notifier_enabled">
+                    <input type="checkbox" id="ntfy_notifier_enabled" />
+                    <span>启用 ntfy 通知</span>
+                </label>
+
+                <label for="ntfy_notifier_server_url">ntfy 服务器地址</label>
+                <input type="text" id="ntfy_notifier_server_url" class="text_pole" placeholder="https://ntfy.sh" autocomplete="off" />
+
+                <label for="ntfy_notifier_topic">Topic（主题）</label>
+                <input type="text" id="ntfy_notifier_topic" class="text_pole" placeholder="例如 luker-reply" autocomplete="off" />
+
+                <label for="ntfy_notifier_token">访问令牌（可选）</label>
+                <div class="ntfy-notifier-row">
+                    <input type="password" id="ntfy_notifier_token" class="text_pole" placeholder="留空表示不修改" autocomplete="new-password" />
+                    <button type="button" id="ntfy_notifier_clear_token" class="menu_button" title="清除已保存的令牌">清除</button>
+                </div>
+
+                <label for="ntfy_notifier_title">通知标题</label>
+                <input type="text" id="ntfy_notifier_title" class="text_pole" placeholder="Luker" autocomplete="off" />
+
+                <label for="ntfy_notifier_priority">通知优先级</label>
+                <select id="ntfy_notifier_priority" class="text_pole">
+                    <option value="1">1 - 最低</option>
+                    <option value="2">2 - 低</option>
+                    <option value="3">3 - 默认</option>
+                    <option value="4">4 - 高</option>
+                    <option value="5">5 - 最高</option>
+                </select>
+
+                <label class="checkbox_label" for="ntfy_notifier_notify_success">
+                    <input type="checkbox" id="ntfy_notifier_notify_success" />
+                    <span>成功收到回复时通知</span>
+                </label>
+                <label for="ntfy_notifier_success_message">成功消息</label>
+                <input type="text" id="ntfy_notifier_success_message" class="text_pole" placeholder="成功收到消息！" autocomplete="off" />
+
+                <label class="checkbox_label" for="ntfy_notifier_notify_failure">
+                    <input type="checkbox" id="ntfy_notifier_notify_failure" />
+                    <span>生成失败时通知</span>
+                </label>
+                <label for="ntfy_notifier_failure_message">失败消息</label>
+                <input type="text" id="ntfy_notifier_failure_message" class="text_pole" placeholder="失败了" autocomplete="off" />
+
+                <label for="ntfy_notifier_failure_delay">失败通知延迟（毫秒）</label>
+                <input type="number" id="ntfy_notifier_failure_delay" class="text_pole" min="0" max="60000" step="500" placeholder="5000" />
+                <div class="ntfy-notifier-hint">
+                    生成失败后延迟这么久再推送，用来避开前端自动重试：期间若重试开始或成功，就不会误报失败。默认 5000。
+                </div>
+
+                <div class="ntfy-notifier-hint">
+                    消息支持占位符：<code>{{character}}</code>、<code>{{error}}</code>、<code>{{chat}}</code>、<code>{{time}}</code>。
+                    通知由后端在生成完成/失败时直接发送，浏览器切到后台或断网也能收到。
+                </div>
+
+                <div class="ntfy-notifier-actions">
+                    <button type="button" id="ntfy_notifier_save" class="menu_button">保存设置</button>
+                    <button type="button" id="ntfy_notifier_test" class="menu_button">发送测试通知</button>
+                    <span id="ntfy_notifier_status" class="ntfy-notifier-status"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

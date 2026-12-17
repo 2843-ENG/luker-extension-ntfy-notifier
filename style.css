@@ -1,0 +1,61 @@
+.ntfy-notifier-settings .inline-drawer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ntfy-notifier-settings label {
+    margin-top: 4px;
+}
+
+.ntfy-notifier-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.ntfy-notifier-row .text_pole {
+    flex: 1;
+}
+
+.ntfy-notifier-hint {
+    font-size: 0.85em;
+    opacity: 0.75;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.ntfy-notifier-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.ntfy-notifier-status {
+    font-size: 0.9em;
+    opacity: 0.85;
+    word-break: break-word;
+}
+
+.ntfy-notifier-status--ok {
+    color: #4caf50;
+}
+
+.ntfy-notifier-status--error {
+    color: #f44336;
+}
+
+.ntfy-notifier-banner {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.ntfy-notifier-banner--error {
+    background: rgba(244, 67, 54, 0.12);
+    border: 1px solid rgba(244, 67, 54, 0.45);
+}

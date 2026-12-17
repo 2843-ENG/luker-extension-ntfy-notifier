@@ -1,0 +1,12 @@
+{
+    "display_name": "Ntfy 通知",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "local",
+    "version": "1.0.0",
+    "homePage": "",
+    "auto_update": false
+}
