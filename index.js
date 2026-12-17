@@ -2,7 +2,9 @@ import { getRequestHeaders } from '../../../../script.js';
 
 const PLUGIN_ID = 'ntfy-notifier';
 const API_BASE = `/api/plugins/${PLUGIN_ID}`;
-const EXTENSION_PATH = '/scripts/extensions/third-party/ntfy-notifier';
+// Derive the folder from this module's own URL so settings.html is found even
+// when installed from a GitHub URL (folder name = repository name).
+const EXTENSION_PATH = new URL('.', import.meta.url).pathname.replace(/\/+$/, '');
 const LOG_PREFIX = `[${PLUGIN_ID}]`;
 
 let serverConfig = null;
